@@ -121,6 +121,7 @@ jobs:
           281846436+a-glm-code-bot[bot]@users.noreply.github.com
           281853025+a-minimax-code-bot[bot]@users.noreply.github.com
           327610061+a-muse-code-bot[bot]@users.noreply.github.com
+          367763557+a-hy-codebuddy-bot[bot]@users.noreply.github.com
           281848501+a-gemini-cli-bot[bot]@users.noreply.github.com'
           allowed=$(printf '%s\n' "$allowed" | sed 's/^ *//')
           pattern='^[Cc]o-[Aa]uthored-[Bb]y: [^<>]+ [^ <>]+ effort=[A-Za-z0-9._-]+ <[0-9]+\+[a-z0-9-]+\[bot\]@users\.noreply\.github\.com>$'
