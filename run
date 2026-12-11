@@ -14,6 +14,7 @@ Agents:
   deepseek DeepSeek via omp
   glm      GLM via opencode
   grok     Grok Build (xAI)
+  hy       CodeBuddy Code (Hy4)
   kimi     Kimi Code
   minimax  MiniMax Code
   muse     Muse Code
@@ -26,6 +27,7 @@ Worktrees:
   deepseek ~/workspace/hctl2-deepseek
   glm      ~/workspace/hctl2-glm
   grok     ~/workspace/hctl2-grok
+  hy       ~/workspace/hctl2-hy
   kimi     ~/workspace/hctl2-kimi
   minimax  ~/workspace/hctl2-minimax
   muse     ~/workspace/hctl2-muse
@@ -46,6 +48,7 @@ Session ids:
     deepseek 01a0f80a-f89b-724e-aa8c-a77aef0339cb
     glm      ses_fd816ff58ffew9OZpjG0y62oc6
     grok     01a027e9-a557-7cf1-ac64-878cb7208851
+    hy       01a26332-94ee-70c3-8720-da84b42b7791
     kimi     session_e96e0466-cdf7-4790-870f-20ae8b6e862b
     minimax  mvs_0086208ee21a435391daf10863c6f549
     muse     01a147e5-49f4-7702-8dda-b77257830738
@@ -58,6 +61,7 @@ Session ids:
     deepseek 01a0e987-936a-73d6-a671-269e178fb7d5
     glm      ses_f167ca207ffeWkQBeksNkcSjFo
     grok     01a0e980-c22c-7cb2-85f1-ec27f2ba0716
+    hy       -
     kimi     session_9cb83e83-3adf-4a4c-b354-bc8db0572579
     minimax  mvs_10a70eac3ad9485abc2471f39da69467
     muse     01a147e4-85a5-71a1-8c77-b9a236897dc8
@@ -257,6 +261,14 @@ case "$agent" in
     esac
     cmd=(grok --always-approve --resume "$session")
     ;;
+  hy)
+    workdir="$workspace/hctl2-hy"
+    case "$platform" in
+      macos)  session="01a26332-94ee-70c3-8720-da84b42b7791" ;;
+      ubuntu) die "no Ubuntu session recorded for $agent" ;;
+    esac
+    cmd=(codebuddy --dangerously-skip-permissions --model hy4std --resume "$session")
+    ;;
   kimi)
     workdir="$workspace/hctl2-kimi"
     case "$platform" in
@@ -337,6 +349,7 @@ if [[ "${LC_ALL:-${LC_CTYPE:-${LANG:-}}}" =~ [Uu][Tt][Ff]-?8 ]]; then
     deepseek) term_title="HCTL2 · 🐋 𝘿𝙚𝙚𝙥𝙎𝙚𝙚𝙠" ;;
     glm)    term_title="HCTL2 · 🔳 🅶🅻🅼" ;;
     grok)   term_title="HCTL2 · 🛰️ 𝐆𝐫𝐨𝐤" ;;
+    hy)     term_title="HCTL2 · 🔹 𝑯𝒚𝟒" ;;
     kimi)   term_title="HCTL2 · 🎹 𝕂𝕚𝕞𝕚" ;;
     minimax) term_title="HCTL2 · 〽️ 𝘔𝘪𝘯𝘪𝘔𝘢𝘹" ;;
     muse)   term_title="HCTL2 · 🥨 𝓜𝓾𝓼𝓮" ;;
@@ -351,6 +364,7 @@ else
     deepseek) term_title="HCTL2 · DeepSeek" ;;
     glm)    term_title="HCTL2 · GLM" ;;
     grok)   term_title="HCTL2 · Grok" ;;
+    hy)     term_title="HCTL2 · Hy4" ;;
     kimi)   term_title="HCTL2 · Kimi" ;;
     minimax) term_title="HCTL2 · MiniMax" ;;
     muse)   term_title="HCTL2 · Muse" ;;

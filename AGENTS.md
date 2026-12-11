@@ -80,6 +80,7 @@ Co-authored-by: <harness> <模型> effort=<档位> <用户号+<bot 名>[bot]@use
 | GLM | opencode | a-glm-code-bot | `281846436+a-glm-code-bot[bot]@users.noreply.github.com` |
 | MiniMax | mcode | a-minimax-code-bot | `281853025+a-minimax-code-bot[bot]@users.noreply.github.com` |
 | Muse | Muse Code | a-muse-code-bot | `327610061+a-muse-code-bot[bot]@users.noreply.github.com` |
+| Hy | CodeBuddy Code | a-hy-codebuddy-bot | `367763557+a-hy-codebuddy-bot[bot]@users.noreply.github.com` |
 | Gemini CLI（现在不用） | Gemini CLI | a-gemini-cli-bot | `281848501+a-gemini-cli-bot[bot]@users.noreply.github.com` |
 
 例：`Co-authored-by: Claude Code claude-fable-5-1 effort=xhigh <281844019+a-claude-code-bot[bot]@users.noreply.github.com>`
